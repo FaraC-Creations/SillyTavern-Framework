@@ -4,10 +4,10 @@ Shared functions, styles, windows and settings for a family of SillyTavern exten
 
 Extensions built on it:
 
-- **UniversalGenerator**: lorebook, character, persona and scenario generators.
-- **Toolbox**: storytelling tools behind one button (CYOA, Snapshot, Mindview, Direct, Picture…).
-- **RPG Kit**: RPG sheets, dice, abilities, inventory, encounters and initiative.
-- **UI Additions**: a story home page, character pop-up editor, group and lorebook panels, a TTS player bar and more.
+- **[UniversalGenerator](https://github.com/FaraC-Creations/SillyTavern-UniversalGenerator)**: lorebook, character, persona and scenario generators.
+- **[Toolbox](https://github.com/FaraC-Creations/SillyTavern-Toolbox)**: storytelling tools behind one button (CYOA, Snapshot, Mindview, Direct, Picture…).
+- **[RPG Kit](https://github.com/FaraC-Creations/SillyTavern-RPGKit/tree/main)**: RPG sheets, dice, abilities, inventory, encounters and initiative.
+- **[UI Additions](https://github.com/FaraC-Creations/SillyTavern-UIAdditions)**: a story home page, character pop-up editor, group and lorebook panels, a TTS player bar and more.
 
 Install any of them, in any combination; each needs only the framework.
 
