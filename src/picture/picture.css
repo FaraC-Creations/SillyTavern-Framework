@@ -1,0 +1,200 @@
+/*
+ * Pictures — workbench styles.
+ *
+ * Colours come from SillyTavern's theme variables, so the workbench follows the user's
+ * theme. Everything is sized in em: set font-size on .ik-workbench (or a parent) to scale it.
+ * Override the --ik-* variables on .ik-workbench to fit a host extension.
+ */
+
+.ik-workbench {
+    --ik-accent: var(--stf-accent);
+    --ik-border: var(--stf-border);
+    --ik-gap: var(--stf-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ik-gap);
+    margin-top: 0.4em;
+    color: var(--SmartThemeBodyColor);
+    text-align: left;
+    line-height: 1.4;
+}
+
+.ik-workbench,
+.ik-workbench *,
+.ik-workbench *::before,
+.ik-workbench *::after {
+    box-sizing: border-box;
+}
+
+/* The workbench's own display rules never override the hidden attribute. */
+.ik-workbench[hidden],
+.ik-workbench [hidden],
+.ik-btn[hidden] {
+    display: none !important;
+}
+
+.ik-workbench :focus-visible,
+.ik-btn:focus-visible {
+    outline: 2px solid var(--ik-accent, var(--SmartThemeQuoteColor, #e18a24));
+    outline-offset: 2px;
+}
+
+.ik-label {
+    font-weight: 600;
+}
+
+/* The prompt box: monospace, comfortably tall, resizable. */
+.ik-workbench .ik-prompt {
+    width: 100%;
+    min-height: 8em;
+    margin: 0;
+    resize: vertical;
+    font-family: var(--monoFontFamily, monospace);
+    font-size: 0.9em;
+}
+
+.ik-workbench .ik-prompt[readonly] {
+    opacity: 0.85;
+    cursor: progress;
+}
+
+/* Button rows */
+.ik-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+}
+
+/* Buttons: SillyTavern's menu_button, made touch-friendly (44 px minimum). */
+.ik-btn.menu_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-height: max(44px, 2.6em);
+    min-width: max(44px, 2.6em);
+    width: auto;
+    margin: 0;
+    padding: 0.35em 0.8em;
+    font-size: 1em;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+}
+
+.ik-btn.menu_button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+
+/* The main action of each step (Generate, Draw, Post): accent border and tint. */
+.ik-btn--primary.menu_button {
+    border-color: var(--ik-accent, var(--SmartThemeQuoteColor, #e18a24));
+    background-color: color-mix(in srgb, var(--ik-accent, var(--SmartThemeQuoteColor, #e18a24)) 30%, transparent);
+    font-weight: 600;
+}
+
+/* Status line: one short sentence; spinner while busy; colour for problems. */
+.ik-status {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 1.4em;
+    font-weight: 600;
+}
+.ik-status:empty {
+    display: none;
+}
+.ik-status[data-type="error"] { color: var(--fullred, #e55); }
+.ik-status[data-type="warn"] { color: var(--warning, #e8a33d); }
+.ik-status[data-type="ok"] i,
+.ik-status[data-type="busy"] i { color: var(--ik-accent); }
+
+/* The picture: centred, never wider than the window or taller than 60 % of it. */
+.ik-preview {
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    max-height: 60vh;
+    border: 1px solid var(--ik-border);
+    border-radius: 0.5em;
+}
+
+.ik-file {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.ik-hint {
+    opacity: 0.75;
+    font-size: 0.9em;
+}
+
+.ik-path {
+    display: block;
+    overflow-wrap: anywhere;
+    font-family: var(--monoFontFamily, monospace);
+}
+
+/* Narrow screens: full-width buttons in the draw row, easy to hit. */
+@media (max-width: 600px) {
+    .ik-draw-bar .ik-btn.menu_button {
+        flex: 1 1 auto;
+    }
+}
+
+/* Redraw cap: the busy spinner turns in 8 steps a second instead of smoothly, so a
+   blurred theme isn't re-blurred at the screen's full refresh rate while waiting. */
+.ik-workbench .fa-spin {
+    animation-duration: 1s !important;
+    animation-timing-function: steps(8, end) !important;
+}
+
+/* The description (stage 1): collapsed under the prompt box. */
+.ik-description {
+    border: 1px solid var(--ik-border);
+    border-radius: 0.5em;
+    padding: 0.3em 0.6em;
+}
+.ik-description > summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.2em 0;
+}
+.ik-description > summary .ik-hint {
+    font-weight: normal;
+}
+.ik-description[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ik-gap);
+    padding-bottom: 0.6em;
+}
+.ik-workbench .ik-description-text {
+    width: 100%;
+    min-height: 8em;
+    margin: 0;
+    resize: vertical;
+    font-size: 0.9em;
+}
+.ik-workbench .ik-description-text[readonly] {
+    opacity: 0.85;
+    cursor: progress;
+}
+.ik-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* The art style line added when drawing (not part of the prompt). */
+.ik-style-note {
+    font-style: italic;
+    overflow-wrap: anywhere;
+}

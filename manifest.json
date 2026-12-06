@@ -1,0 +1,16 @@
+{
+    "display_name": "Extension Framework",
+    "loading_order": 0,
+    "requires": [],
+    "optional": [
+        "stable-diffusion",
+        "tts",
+        "connection-manager"
+    ],
+    "js": "index.js",
+    "author": "Extension Framework",
+    "version": "2.0.0",
+    "homePage": "",
+    "auto_update": false,
+    "minimum_client_version": "1.13.0"
+}

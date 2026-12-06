@@ -1,0 +1,1193 @@
+/*
+ * Extension Framework — shared styles.
+ *
+ * Design tokens (decision D5) live on :root, mapped to SillyTavern's theme variables, so every
+ * extension follows the user's theme. Everything inside .stf-root is sized in em from the
+ * extension's interface size (--stf-scale). Built on SillyTavern's own classes (menu_button,
+ * text_pole, checkbox_label, inline-drawer); framework classes only add what SillyTavern
+ * doesn't have (D8).
+ *
+ * Each extension's stylesheet maps its own short names (--ug-*, --tb-*, --uia-*…) to these.
+ */
+
+:root {
+    --stf-accent: var(--SmartThemeQuoteColor, #e18a24);
+    --stf-border: var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.5));
+    --stf-text: var(--SmartThemeBodyColor, #ddd);
+    --stf-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 65%, transparent);
+    /* D7: two named surfaces, chosen by purpose. */
+    --stf-surface: color-mix(in srgb, var(--SmartThemeBlurTintColor, #222) 85%, var(--SmartThemeBodyColor, #fff) 4%);
+    --stf-surface-raised: color-mix(in srgb, var(--SmartThemeBlurTintColor, #222) 75%, var(--SmartThemeBodyColor, #fff) 8%);
+    --stf-overlay: color-mix(in srgb, var(--SmartThemeBlurTintColor, #222) calc(var(--stf-overlay-alpha, 1) * 100%), transparent);
+    --stf-overlay-blur: blur(calc(var(--SmartThemeBlurStrength, 0px) * var(--stf-overlay-alpha, 1)));
+    --stf-gap: 0.6em;
+    --stf-radius: 6px;
+    --stf-danger: #d9534f;
+    --stf-success: #5cb85c;
+    --stf-scale: 1;
+}
+
+.stf-surface { background: var(--stf-surface); }
+
+.stf-overlay {
+    background: var(--stf-overlay);
+    backdrop-filter: var(--stf-overlay-blur);
+    -webkit-backdrop-filter: var(--stf-overlay-blur);
+}
+
+.stf-root {
+    --stf-scale: 1;
+    font-size: calc(var(--mainFontSize, 15px) * var(--stf-scale));
+    color: var(--SmartThemeBodyColor);
+    text-align: left;
+    line-height: 1.4;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.stf-root *,
+.stf-root *::before,
+.stf-root *::after {
+    box-sizing: border-box;
+}
+
+/* Our own display rules must never override the hidden attribute. */
+
+.stf-root [hidden] {
+    display: none !important;
+}
+
+.stf-root :focus-visible {
+    outline: 2px solid var(--stf-accent);
+    outline-offset: 2px;
+}
+
+.stf-root h2,
+.stf-root h3,
+.stf-root h4 {
+    margin: 0.3em 0;
+    line-height: 1.2;
+}
+
+.stf-root h3 { font-size: 1.15em; }
+
+.stf-root h4 { font-size: 1em; }
+
+.stf-root input[type="text"],
+.stf-root input[type="search"],
+.stf-root input[type="number"],
+.stf-root select,
+.stf-root textarea {
+    font-size: 1em;
+    width: 100%;
+    min-height: 2.4em;
+    margin: 0;
+}
+
+.stf-root textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.stf-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.stf-root .stf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-height: max(44px, 2.6em);
+    min-width: max(44px, 2.6em);
+    padding: 0.35em 0.8em;
+    margin: 0;
+    font-size: 1em;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+    width: auto;
+}
+
+.stf-root .stf-btn--icon {
+    padding: 0.35em;
+}
+
+.stf-root .stf-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+
+.stf-root .stf-btn--primary {
+    border-color: var(--stf-accent);
+    background-color: color-mix(in srgb, var(--stf-accent) 30%, transparent);
+    font-weight: 600;
+}
+
+.stf-root .stf-btn--danger {
+    border-color: color-mix(in srgb, #d33 70%, var(--stf-border));
+}
+
+.stf-button-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: 0.8em;
+}
+
+.stf-dialog.large_dialogue_popup .popup-content,
+.stf-dialog .popup-content {
+    padding: 0;
+}
+
+.stf-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stf-gap);
+    min-height: 100%;
+}
+
+.stf-shell-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.3em 0.2em 0.5em;
+    background: var(--SmartThemeBlurTintColor);
+    border-bottom: 1px solid var(--stf-border);
+}
+
+.stf-shell-title {
+    font-size: 1.35em !important;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.stf-shell-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.stf-scale {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+}
+
+.stf-scale-value {
+    min-width: 3.2em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.stf-shell-body {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--stf-gap);
+    flex: 1 1 auto;
+}
+
+.stf-shell-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: 0.6em 0.2em 0.2em;
+    background: var(--SmartThemeBlurTintColor);
+    border-top: 1px solid var(--stf-border);
+}
+
+.stf-shell-footer .stf-hint {
+    margin-right: auto;
+}
+
+.stf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    margin: 0.35em 0;
+}
+
+.stf-field > label {
+    font-weight: 600;
+}
+
+.stf-field--inline {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stf-field--inline > input {
+    max-width: 8em;
+}
+
+.stf-hint {
+    display: block;
+    opacity: 0.75;
+    font-size: 0.9em;
+}
+
+.stf-warning {
+    color: var(--warning, #e8a33d);
+    opacity: 1;
+}
+
+.stf-notice {
+    padding: 0.5em 0.7em;
+    border-left: 3px solid var(--stf-accent);
+    background: color-mix(in srgb, var(--stf-accent) 12%, transparent);
+    border-radius: 0.3em;
+}
+
+.stf-check {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.2em;
+    margin: 0.15em 0;
+    cursor: pointer;
+}
+
+.stf-check input[type="checkbox"] {
+    width: 1.2em;
+    height: 1.2em;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.stf-check .stf-hint {
+    flex-basis: 100%;
+    padding-left: 1.6em;
+}
+
+.stf-section {
+    border: 1px solid var(--stf-border);
+    border-radius: 0.5em;
+    padding: 0.3em 0.7em;
+    background: var(--stf-surface);
+}
+
+.stf-section > summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.45em 0;
+    min-height: 2.2em;
+    list-style-position: inside;
+}
+
+.stf-section-body {
+    padding-bottom: 0.5em;
+}
+
+.stf-subsection {
+    background: transparent;
+    margin-top: 0.4em;
+}
+
+.stf-subhead {
+    font-weight: 600;
+    margin-top: 0.5em;
+}
+
+.stf-extra-list {
+    max-height: 16em;
+    overflow-y: auto;
+    padding-right: 0.3em;
+}
+
+.stf-context-status {
+    margin-top: 0.3em;
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+
+.stf-chat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    margin: 0.2em 0;
+}
+
+.stf-range,
+.stf-root input[type="range"].stf-range {
+    width: 100%;
+    /* 30% thinner than before (was 30px) */
+    height: 21px;
+    min-height: 0;
+    margin: 0;
+    border-radius: 11px;
+    background: var(--SmartThemeBodyColor);
+    cursor: ew-resize;
+}
+
+/* Handle: 2.5 times as wide as SillyTavern's round one, so it's easy to grab */
+
+input[type="range"].stf-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 38px;
+    height: 15px;
+    border-radius: 8px;
+    background: var(--SmartThemeCheckboxTickColor, #e18a24);
+    border: 2px solid var(--SmartThemeBodyColor);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"].stf-range::-moz-range-thumb {
+    width: 38px;
+    height: 15px;
+    border-radius: 8px;
+    background: var(--SmartThemeCheckboxTickColor, #e18a24);
+    border: 2px solid var(--SmartThemeBodyColor);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+}
+
+.stf-badge {
+    display: inline-block;
+    font-size: 0.8em;
+    padding: 0.1em 0.55em;
+    border: 1px solid var(--stf-border);
+    border-radius: 1em;
+    white-space: nowrap;
+}
+
+.stf-badge--on {
+    border-color: var(--stf-accent);
+}
+
+.stf-gen .stf-output {
+    min-height: 12em;
+    font-family: inherit;
+}
+
+.stf-status {
+    margin: 0.5em 0;
+    min-height: 1.4em;
+    font-weight: 600;
+}
+
+.stf-stats {
+    text-align: right;
+}
+
+.stf-preview-msg {
+    border: 1px solid var(--stf-border);
+    border-radius: 0.4em;
+    margin: 0.5em 0;
+    padding: 0.5em;
+}
+
+.stf-preview-role {
+    font-weight: 700;
+    font-size: 0.85em;
+    opacity: 0.8;
+    margin-bottom: 0.3em;
+}
+
+.stf-preview-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--monoFontFamily, monospace);
+    font-size: 0.9em;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0;
+}
+
+.stf-picklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.stf-picklist .stf-check {
+    flex-wrap: nowrap;
+}
+
+/* A person with "Card" and other parts (entityPicker with parts). */
+.stf-person {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.15em 0;
+}
+
+.stf-person-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stf-person-tag {
+    opacity: 0.7;
+    font-size: 0.9em;
+}
+
+.stf-person > .stf-person-gap {
+    visibility: hidden;
+}
+
+.stf-person > .stf-check {
+    flex: none;
+    margin: 0;
+}
+
+.stf-thumb {
+    width: 2em;
+    height: 2em;
+    object-fit: cover;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    order: 1;
+}
+
+.stf-picklist .stf-check input { order: 0; }
+
+.stf-picklist .stf-check span { order: 2; }
+
+@media (max-width: 600px) {
+    .stf-button-bar .stf-btn,
+    .stf-shell-footer .stf-btn--primary {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stf-root *,
+    .stf-root *::before,
+    .stf-root *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* SillyTavern gives every popup display:flex, which would keep a closed
+   dialog visible while its close handler is still saving. Hide it at once. */
+
+dialog.stf-dialog:not([open]) {
+    display: none !important;
+}
+
+/* Room above and below the content so the grips never cover anything. */
+
+dialog.stf-resizable {
+    padding-bottom: 24px !important;
+}
+
+dialog.stf-movable:not(.stf-no-grip) {
+    padding-right: 22px !important;
+}
+
+.stf-move-key:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, #e18a24);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Small vertical grip in the top-right corner. */
+
+.stf-movable > .stf-move-handle {
+    position: absolute;
+    top: 6px;
+    right: 4px;
+    z-index: 10;
+    width: 12px;
+    height: 26px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: move;
+    touch-action: none;
+    opacity: 0.6;
+    color: var(--SmartThemeBodyColor, #ccc);
+    /* Two columns of grip dots */
+    background: radial-gradient(circle, currentColor 1.4px, transparent 1.9px) center / 5px 6px repeat;
+    background-clip: content-box;
+}
+
+.stf-movable > .stf-move-handle::after {
+    content: '';
+    position: absolute;
+    inset: -8px -6px;
+}
+
+.stf-movable > .stf-move-handle:hover,
+.stf-movable > .stf-move-handle:focus-visible,
+.stf-moving > .stf-move-handle {
+    opacity: 1;
+    color: var(--SmartThemeQuoteColor, #e18a24);
+}
+
+.stf-movable > .stf-move-handle:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, #e18a24);
+    outline-offset: 2px;
+}
+
+.stf-root .stf-drag-area {
+    cursor: move;
+    touch-action: none;
+}
+
+.stf-root .stf-drag-area button,
+.stf-root .stf-drag-area input {
+    cursor: pointer;
+}
+
+.stf-moving,
+.stf-moving * {
+    user-select: none !important;
+    cursor: move !important;
+}
+
+.stf-resizable > .stf-resize-handle {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    z-index: 10;
+    width: 20px;
+    height: 20px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 3px;
+    cursor: nwse-resize;
+    touch-action: none;
+    opacity: 0.7;
+    color: var(--SmartThemeBodyColor, #ccc);
+    /* Three diagonal grip lines */
+    background:
+        linear-gradient(135deg, transparent 0 46%, currentColor 46% 54%, transparent 54% 100%) right 0 bottom 0 / 100% 100% no-repeat,
+        linear-gradient(135deg, transparent 0 46%, currentColor 46% 54%, transparent 54% 100%) right 0 bottom 0 / 66% 66% no-repeat,
+        linear-gradient(135deg, transparent 0 46%, currentColor 46% 54%, transparent 54% 100%) right 0 bottom 0 / 33% 33% no-repeat;
+}
+
+/* Larger invisible hit area for touch (44px). */
+
+.stf-resizable > .stf-resize-handle::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+}
+
+.stf-resizable > .stf-resize-handle:hover,
+.stf-resizable > .stf-resize-handle:focus-visible,
+.stf-resizing .stf-resize-handle {
+    opacity: 1;
+    color: var(--SmartThemeQuoteColor, #e18a24);
+}
+
+.stf-resizable > .stf-resize-handle:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, #e18a24);
+    outline-offset: 2px;
+}
+
+.stf-resizing,
+.stf-resizing * {
+    user-select: none !important;
+    cursor: nwse-resize !important;
+}
+
+/* A resized window fills its new size; the content scrolls inside it. */
+
+dialog.stf-sized .popup-body {
+    max-height: none !important;
+    height: 100%;
+    min-height: 0;
+}
+
+dialog.stf-sized .popup-content {
+    min-height: 0;
+}
+
+.stf-player {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    flex: 1 1 100%;
+    padding: 0.3em 0.6em;
+    margin: 0.4em 0;
+    border: 1px solid var(--stf-accent);
+    border-radius: 0.7em;
+    background: color-mix(in srgb, var(--stf-accent) 12%, transparent);
+}
+
+.stf-player-icon {
+    color: var(--stf-accent);
+}
+
+.stf-player-label {
+    font-weight: 600;
+    min-width: 8em;
+}
+
+.stf-player-time {
+    font-variant-numeric: tabular-nums;
+    min-width: 2.8em;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.stf-player-seek {
+    flex: 1 1 8em;
+    min-width: 6em;
+    accent-color: var(--stf-accent);
+}
+
+.stf-player-volume-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.stf-player-volume {
+    width: 6em;
+    accent-color: var(--stf-accent);
+}
+
+.stf-output-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: 0.3em;
+}
+
+.stf-root .stf-read-aloud[aria-pressed="true"] {
+    border-color: var(--stf-accent);
+    background-color: color-mix(in srgb, var(--stf-accent) 25%, transparent);
+}
+
+.stf-gen-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.stf-custom-badge {
+    font-size: 0.75em;
+}
+
+.stf-prompt-area {
+    font-family: var(--monoFontFamily, monospace);
+    font-size: 0.9em;
+    min-height: 8em;
+}
+
+.stf-legend {
+    margin: 0.3em 0;
+    padding-left: 1.2em;
+}
+
+.stf-legend li {
+    margin: 0.2em 0;
+}
+
+.stf-legend code {
+    font-family: var(--monoFontFamily, monospace);
+    color: var(--stf-accent);
+}
+
+.stf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    margin: 0.3em 0 0.5em;
+}
+
+.stf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.15em 0.2em 0.15em 0.7em;
+    border: 1px solid var(--stf-accent);
+    border-radius: 1.2em;
+    background: color-mix(in srgb, var(--stf-accent) 14%, transparent);
+    max-width: 100%;
+}
+
+.stf-chip > span {
+    overflow-wrap: anywhere;
+}
+
+.stf-root .stf-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.stf-root .stf-chip-remove:hover,
+.stf-root .stf-chip-remove:focus-visible {
+    background: color-mix(in srgb, var(--stf-accent) 30%, transparent);
+}
+
+/* Edit window: non-closing buttons after Save/Cancel */
+
+.stf-bar-gap {
+    flex: 1 1 0;
+}
+
+
+/* ------------------------------------------------------- small resize grip -- */
+
+/* D12: compact panels get a smaller resize grip. */
+.stf-resizable > .stf-resize-handle.stf-resize-handle--small {
+    width: 13px;
+    height: 13px;
+    right: 2px;
+    bottom: 1px;
+}
+
+.stf-resizable > .stf-resize-handle[hidden] {
+    display: none !important;
+}
+
+.stf-panel.stf-resizable {
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------- lorebook entries -- */
+
+.stf-chip-note {
+    opacity: 0.75;
+}
+
+.stf-entry-picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stf-gap);
+}
+
+.stf-entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 0.3em;
+}
+
+.stf-root .stf-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.5em;
+    padding: 0.3em 0.4em;
+    border: 1px solid transparent;
+    border-radius: var(--stf-radius);
+}
+
+.stf-root .stf-entry:hover {
+    border-color: var(--stf-border);
+}
+
+.stf-root .stf-entry .stf-entry-snippet {
+    grid-column: 2 / -1;
+}
+
+.stf-badge--constant { background: color-mix(in srgb, var(--stf-accent) 22%, transparent); }
+.stf-badge--triggered { background: color-mix(in srgb, var(--stf-success) 25%, transparent); }
+.stf-badge--disabled { opacity: 0.6; text-decoration: line-through; }
+
+/* ------------------------------------------------------------------- toasts -- */
+
+/* Never wider or taller than the window allows (RPG Kit's rule, now for every extension). */
+#toast-container > .stf-toast {
+    width: auto;
+    max-width: min(340px, 86vw);
+    max-height: 40vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.stf-toast .stf-toast-button {
+    margin: 0.4em 0 0;
+    padding: 0.2em 0.8em;
+    width: auto;
+}
+
+/* --------------------------------------------------------------- settings -- */
+
+.stf-drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.stf-drawer-content h4 {
+    margin: 0.6em 0 0;
+}
+
+.stf-overrides {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+}
+
+.stf-override {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+}
+
+.stf-override-label {
+    font-weight: 600;
+}
+
+.stf-following {
+    opacity: 0.6;
+}
+
+.stf-scale-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+.stf-scale-row input[type="range"] {
+    flex: 1;
+}
+
+.stf-order {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+}
+
+.stf-order-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.stf-order-label {
+    flex: 1;
+}
+
+.stf-order-row .menu_button {
+    margin: 0;
+}
+
+.stf-hint {
+    opacity: 0.8;
+}
+
+.stf-version {
+    margin-top: 0.6em;
+}
+
+/* --------------------------------------------- input bar slot and the dock -- */
+
+/* D41: one slot right of the wand, in a fixed order. */
+/* #leftSendForm orders its children: options menu 2, wand 4, so the slot is 5. */
+/*
+ * SillyTavern sizes every direct child of #leftSendForm as one centred button
+ * (width: var(--bottomFormBlockSize)), which squeezed several buttons into one button's room,
+ * spilling over the wand. The slot takes the room its buttons need, and its buttons get
+ * SillyTavern's button size and look.
+ */
+#leftSendForm > div.stf-input-slot,
+.stf-input-slot {
+    order: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: inherit;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    cursor: default;
+}
+
+.stf-input-slot > *:not(.stf-input-more),
+.stf-input-more > .stf-input-more-button,
+.stf-input-more-menu > * {
+    width: var(--bottomFormBlockSize);
+    height: var(--bottomFormBlockSize);
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--animation-duration, 0.125s);
+}
+
+.stf-input-slot > *:not(.stf-input-more):hover,
+.stf-input-more > .stf-input-more-button:hover,
+.stf-input-more-menu > *:hover {
+    opacity: 1;
+}
+
+.stf-input-slot > [hidden] {
+    display: none;
+}
+
+.stf-input-slot:empty {
+    display: none;
+}
+
+.stf-input-more {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.stf-input-more[hidden],
+.stf-input-more-menu[hidden] {
+    display: none;
+}
+
+.stf-input-more-menu {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 3000;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--stf-border);
+    border-radius: var(--stf-radius);
+    background: var(--stf-surface);
+}
+
+/* D42: bars above the chat input, in a fixed order the user can change. */
+.stf-dock {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.stf-dock:empty {
+    display: none;
+}
+
+.stf-dock > .stf-dock-hidden {
+    display: none !important;
+}
+
+
+/* ------------------------------------------------------------ dialog top bar -- */
+
+/* Every framework window has a top bar it moves by; only windows without one get a grip.
+   The bar sits at the very top of the window, flush with its edges (see mountTopBar). */
+.stf-topbar {
+    flex: 0 0 auto;
+    overflow: hidden;
+    margin-bottom: 0.6em;
+    border-bottom: 1px solid var(--stf-border);
+    background: var(--stf-surface-raised);
+}
+
+.stf-root > .stf-dialog-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    padding: 0.5em 0.9em;
+}
+
+.stf-topbar > .stf-shell-header {
+    position: static;
+    margin: 0;
+    padding: 0.4em 0.9em;
+    background: transparent;
+    border-bottom: none;
+}
+
+.stf-root > .stf-dialog-header > .stf-dialog-title {
+    flex: 1 1 auto;
+    margin: 0;
+}
+
+.stf-root > .stf-dialog-header > .stf-dialog-close {
+    margin: 0 -0.3em 0 auto;
+}
+
+/* --------------------------------------------------------- lorebook chips -- */
+
+.stf-root .stf-chip {
+    background: color-mix(in srgb, var(--stf-accent) 26%, transparent);
+    transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.stf-root .stf-chip-name {
+    font-weight: bold;
+}
+
+.stf-root .stf-chip--editable {
+    cursor: pointer;
+}
+
+.stf-root .stf-chip--editable:hover,
+.stf-root .stf-chip--editable:focus-visible {
+    transform: scale(1.05);
+    background: color-mix(in srgb, var(--stf-accent) 40%, transparent);
+    border-color: color-mix(in srgb, var(--stf-accent) 70%, var(--SmartThemeBodyColor, #fff));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stf-root .stf-chip--editable:hover,
+    .stf-root .stf-chip--editable:focus-visible {
+        transform: none;
+    }
+}
+
+/* Reasoning box (dom.reasoningBox): hidden until there is reasoning, starts collapsed. */
+
+.stf-reasoning {
+    border: 1px solid var(--stf-border);
+    border-radius: var(--stf-radius);
+    background: color-mix(in srgb, var(--stf-surface) 70%, transparent);
+    padding: 0.15em 0.6em;
+    margin: 0.3em 0;
+    font-size: 0.92em;
+    text-align: left;
+}
+
+.stf-reasoning[hidden] {
+    display: none !important;
+}
+
+.stf-reasoning > summary {
+    cursor: pointer;
+    color: var(--stf-muted);
+    padding: 0.3em 0;
+    list-style-position: inside;
+    user-select: none;
+}
+
+.stf-reasoning > summary > i {
+    margin-right: 0.4em;
+}
+
+.stf-reasoning-count {
+    margin-left: 0.4em;
+    font-size: 0.9em;
+}
+
+.stf-reasoning-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 16em;
+    overflow-y: auto;
+    padding: 0.3em 0 0.5em;
+    color: var(--stf-muted);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* A setting that does nothing until another is turned on (e.g. the short-output cutoff). */
+.stf-field.stf-off,
+.stf-override.stf-off {
+    opacity: 0.45;
+}
+
+.stf-field.stf-off input,
+.stf-override.stf-off input {
+    cursor: not-allowed;
+}
+
+.stf-field.stf-cutoff,
+.stf-override.stf-cutoff {
+    margin-left: 1.6em;
+}
+
+/* Answer now (shown only while the AI is thinking). */
+.stf-answer-now[hidden] {
+    display: none !important;
+}
+
+/* ----------------------------------------------------- character actions -- */
+/* Buttons extensions add to every character (entry.addCharacterAction). Plain: nothing set up;
+   --set: set up; --on: on (accent colour, pressed). */
+
+.stf-char-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.stf-char-actions[hidden] {
+    display: none;
+}
+.stf-char-action {
+    cursor: pointer;
+    opacity: 0.45;
+    transition: opacity 0.15s, color 0.15s;
+}
+.stf-char-action[hidden] {
+    display: none !important;
+}
+.stf-char-action:hover,
+.stf-char-action:focus-visible {
+    opacity: 1;
+}
+.stf-char-action--set {
+    opacity: 0.8;
+}
+.stf-char-action--on {
+    opacity: 1;
+    color: var(--SmartThemeQuoteColor, #e18a24);
+}
+/* In SillyTavern's group member list: like its own icons, without a box. */
+.stf-char-actions--row {
+    margin-right: 4px;
+}
+.stf-char-action--row {
+    background: none;
+    border: none;
+    padding: 2px;
+}
+/* In the character editor's button row: SillyTavern's menu_button carries the look. */
+.stf-char-actions--editor {
+    display: contents;
+}
+.stf-char-action--editor.stf-char-action {
+    opacity: 1;
+}
+.stf-char-action--editor.stf-char-action--on {
+    color: var(--SmartThemeQuoteColor, #e18a24);
+}
